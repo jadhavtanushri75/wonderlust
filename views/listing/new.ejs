@@ -1,0 +1,72 @@
+<% layout("/layouts/boilerplate")%>
+
+    <body>
+        <div class="row">
+            <div class="col col-8 offset-2">
+                <br>
+                <h3>Create new listing</h3>
+                <form method="POST" action="/listings" data-bs-validate novalidate class="needs-validation">
+                    <div class="mb-3">
+                        <label for="title" class="form-label" style="color: black;">Title</label>
+                        <input   style="color: black; background-color: white;" name="Listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required>
+                        <div class="invalid-feedback">plese enter a title.</div>
+                    </div>
+
+                    <br><br>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label" style="color: black;">Description</label>
+                        <textarea  style="color: black; background-color: white;" name="Listing[description]" class="form-control" required></textarea>
+                        <div class="invalid-feedback">plese enter a short description.</div>
+                    </div>
+
+                    <br><br>
+
+                    <div class="mb-2">
+                        <label for="image" class="form-label" style="color: black;">Image</label>
+                        <input  style="color: black; background-color: white;" name="Listing[image]" placeholder=" Enter emage url/link" type="text" class="form-control" required>
+                    </div>
+
+                    <br><br>
+                    <div class="row">
+                        <div class="mb-2 col-4">
+                            <label for="price" class="form-label" style="color: black;">Price</label>
+                            <input  style="color: black; background-color: white;" name="Listing[price]" placeholder="1200" type="price" class="form-control" required>
+                            <div class="invalid-feedback">plese enter a valid prize.</div>
+                        </div>
+
+
+                        <div class="mb-3 col-8">
+                             <label for="country" class="form-label" style="color: black;">Country</label>
+                             <input   style="color: black; background-color: white;" name="Listing[country]" placeholder="India" type="text" class="form-control" required>
+                              <div class="invalid-feedback">plese enter a name of country.</div>
+                            </div>
+
+                    </div>
+
+
+                    <br><br>
+
+                    <br><br>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label" style="color: black;">Location</label>
+                       <input  style="color: black; background-color: white;" name="Listing[location]" placeholder="maharashtra,pune" type="text" class="form-control" required>
+                       <div class="invalid-feedback">plese enter location.</div>
+                    </div>
+
+                    <br><br>
+
+                    <button class="btn btn-dark add-btn">add</button>
+                    <br><br>
+
+
+                </form>
+            </div>
+        </div>
+
+      
+
+    </body>
+
+    </html>

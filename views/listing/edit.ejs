@@ -1,0 +1,71 @@
+<% layout("/layouts/boilerplate")%>
+
+    <body>
+        <div class="row offset-2">
+            <div class="col col-8">
+
+
+                <h3 >edit these listing</h3>
+                <form method="POST" action="/listings/<%=listing._id%>?_method=PUT" data-bs-validate novalidate class="needs-validation">
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label" style="color: black;">Title</label>
+                        <input name="Listing[title]" value="<%=listing.title%>" type="text" class="form-control" required>
+                        <div class="invalid-feedback">plese enter a title.</div>
+                    </div>
+
+                    <br><br>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label" style="color: black;">Description</label>
+                        <textarea name="Listing[description]" class="form-control" required><%=listing.description%></textarea>
+                       <div class="invalid-feedback">plese enter a short description.</div>
+                    </div>
+
+                    <br><br>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label" style="color: black;">Image</label>
+                        <input name="Listing[image]" value="<%=listing.image%>" type="text" class="form-control">
+                    </div>
+
+                    <br><br>
+
+                    <div class="row">
+                        <div class="mb-3 col-4">
+                            <label for="price" class="form-label" style="color: black;">Price</label>
+                            <input name="Listing[price]" value="<%=listing.price%>" type="price" class="form-control" required>
+                           <div class="invalid-feedback">plese enter a valid prize.</div>
+                        </div>
+
+                        <div class="mb-3 col-8">
+                            <label for="country" class="form-label" style="color: black;">Country</label>
+                            <input name="Listing[country]" value="<%=listing.country%>" type="text"
+                                class="form-control" required>
+
+                                <div class="invalid-feedback">plese enter a country.</div>
+                        </div>
+
+
+                    </div>
+
+                    <br><br>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label" style="color: black;">Location</label>
+                        <input name="Listing[location]" value="<%=listing.location%>" type="text" class="form-control" required>
+                      <div class="invalid-feedback">plese enter a location.</div>
+                    </div>
+
+                    <br><br>
+
+                    <button class="btn btn-dark edit-btn">add</button>
+
+                </form>
+
+            </div>
+        </div>
+      
+    </body>
+
+    </html>
