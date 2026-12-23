@@ -6,6 +6,9 @@ const { listingSchema } = require("../Schema.js");
 const Listing = require("../models/listing.js");
 
 
+
+
+
 const validateListing = (req, res, next) => {
   console.log("BODY:", req.body);
 

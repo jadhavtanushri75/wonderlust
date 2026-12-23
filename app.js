@@ -1,7 +1,11 @@
+const express = require("express");
+const app  = express();
+const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
+const session = require("express-session");
 
 const listings = require("./routers/listing.js");
 const reviwes = require("./routers/review.js");
@@ -24,6 +28,17 @@ main()
 async function main() {
   await mongoose.connect(mongoUrl);
 }
+
+
+const sessionOption = {
+  secret: "supersecreatestring",
+  resave: false,
+  saveUninitialized: true,
+};
+
+app.use(session(sessionOption));
+
+
 
 app.get("/", (req, res) => {
   res.send("Hi,I am....");
