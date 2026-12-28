@@ -39,6 +39,10 @@ router.get("/new", (req, res) => {
 router.get("/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id).populate("reviews");
+  if(!listing){
+    req.flash("error","Listing you requested for does not exist!");
+    res.redirect("/listings");
+  }
   res.render("./listing/show.ejs", { listing });
 }));
 
@@ -49,9 +53,8 @@ router.post(
   wrapAsync(async (req, res, ) => {
     const newListing = new Listing(req.body.Listing);
     await newListing.save();
-     console.log(req.body)
+    req.flash("success","New listing created!");
     res.redirect("/listings");
-    console.log(req.body)
   }),
 );
 
@@ -66,6 +69,7 @@ router.get("/:id/edit",wrapAsync( async (req, res) => {
 router.put("/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   await Listing.findByIdAndUpdate(id, { ...req.body.Listing });
+  req.flash("success","Listing was updated!");
   res.redirect("/listings");
 }));
 
@@ -74,6 +78,7 @@ router.delete("/:id",wrapAsync( async (req, res) => {
   let { id } = req.params;
   let deleteListings = await Listing.findByIdAndDelete(id);
   console.log(deleteListings);
+  req.flash("success","listing was deleted!");
   res.redirect("/listings");
 }));
 
