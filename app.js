@@ -1,3 +1,6 @@
+
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require("express");
 const app  = express();
 const mongoose = require("mongoose");
@@ -10,6 +13,9 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
+
+
+require("dotenv").config();
 
 const listings = require("./routers/listing.js");
 const reviwes = require("./routers/review.js");
@@ -25,7 +31,7 @@ app.use(express.static(path.join(__dirname, "/public")));
 
 
 
-const mongoUrl = "mongodb://127.0.0.1:27017/wanderlust";
+const mongoUrl = process.env.ATLASDB_URL ;
 main()
   .then(() => {
     console.log("connected to DB");
@@ -62,10 +68,10 @@ app.use(flash());
 
 app.use(passport.initialize());
 app.use(passport.session());
-passport.use(new LocalStrategy(User.authenticate()));
+// passport.use(new LocalStrategy(User.authenticate()));
 
-passport.serializeUser(User.serializeUser());
-passport.deserializeUser(User.deserializeUser());
+// passport.serializeUser(User.serializeUser());
+// passport.deserializeUser(User.deserializeUser());
 
 app.use((req,res,next)=>{
   res.locals.success = req.flash("success");
@@ -103,6 +109,8 @@ app.use((err, req, res, next) => {
   // res.status(status).send(message);
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+  console.log(`server is listening to port ${PORT}`);
 });
